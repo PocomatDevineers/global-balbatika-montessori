@@ -1,11 +1,15 @@
 import app from './app.js';
+import { connectDB } from './config/db.js';
 import { env } from './config/env.js';
 
-function start() {
+async function start() {
   try {
     const server = app.listen(env.PORT, () => {
       console.log(`Server running on http://localhost:${env.PORT}`);
     });
+
+    connectDB();
+    
 
     // Graceful shutdown
     const shutdown = (signal: string) => {

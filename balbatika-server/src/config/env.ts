@@ -20,5 +20,7 @@ export const env = {
   ACCESS_TOKEN_TTL: optional('ACCESS_TOKEN_TTL', '15m'),
   REFRESH_TOKEN_TTL: optional('REFRESH_TOKEN_TTL', '7d'),
 
+  MONGO_DB_URI: required('MONGO_DB_URI'),
+
   CLIENT_SITE_ORIGIN: optional('CLIENT_SITE_ORIGIN', 'http://localhost:3000'),
 } as const;
