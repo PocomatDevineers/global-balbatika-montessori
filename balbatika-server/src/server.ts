@@ -10,7 +10,6 @@ async function start() {
 
     connectDB();
     
-
     // Graceful shutdown
     const shutdown = (signal: string) => {
       console.log(`${signal} received, shutting down...`);
