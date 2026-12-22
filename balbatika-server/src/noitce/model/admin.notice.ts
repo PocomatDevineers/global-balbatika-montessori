@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document } from "mongoose"
 
 export interface INotice extends Document {
     title: string;
@@ -54,3 +54,6 @@ const NoticeSchema: Schema<INotice> = new Schema({
         type: Date
     }
 })
+
+const Notice = mongoose.model<INotice>("Notice", NoticeSchema)
+export default Notice

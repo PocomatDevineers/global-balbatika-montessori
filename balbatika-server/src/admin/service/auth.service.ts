@@ -1,0 +1,48 @@
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { env } from "../../config/env"
+
+const NO_OF_SALT = 10;
+
+
+export async function hashPassword(password: string): Promise<string> {
+    const hashPassword = await bcrypt.hash(password, NO_OF_SALT);
+
+    return hashPassword;
+}
+
+export async function comparePassword(typedPassword: string, hashedPassword: string): Promise<boolean> {
+
+    const isPasswordCorrect = await bcrypt.compare(typedPassword, hashedPassword);
+
+    return isPasswordCorrect;
+}
+
+export function generateAccessToken(userID: string): string{
+
+    return jwt.sign(
+        { userID },
+        env.ACCESS_TOKEN_SECRET,
+        { expiresIn: env.ACCESS_TOKEN_TTL }
+    );
+}
+
+export function generateRefreshToken(userID: string): string {
+
+    return jwt.sign(
+        {userID},
+        env.REFRESH_TOKEN_SECRET,
+        {expiresIn: env.REFRESH_TOKEN_TTL}
+    );
+}
+
+function adminLogin(email: string, password: string){
+    try{
+        
+    }
+    catch(error){
+        console.error("Admin Login Error:", error);
+
+        throw error;
+    } 
+}
