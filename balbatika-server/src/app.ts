@@ -1,6 +1,8 @@
 import express, { Application, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
+import authRouter from './admin/route/auth.route.js';
+
 
 const app: Application = express();
 
@@ -12,6 +14,7 @@ app.use(
   })
 );
 app.use(express.json());
+app.use("auth/admin/path", authRouter)
 app.use(express.urlencoded({ extended: true }));
 
 // Health check
