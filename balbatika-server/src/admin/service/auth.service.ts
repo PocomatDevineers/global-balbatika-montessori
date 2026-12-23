@@ -1,10 +1,15 @@
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
+import jwt, { type JwtPayload } from "jsonwebtoken";
 import { env } from "../../config/env"
 import Admin from "../model/admin.model";
+import { AppError } from "../../util/app.errow";
 
 const NO_OF_SALT = 10;
 
+
+interface AccessTokenPayLoad extends JwtPayload {
+    userID: string;
+}
 
 export async function hashPassword(password: string): Promise<string> {
     const hashPassword = await bcrypt.hash(password, NO_OF_SALT);
@@ -37,34 +42,34 @@ export function generateRefreshToken(userID: string): string {
     );
 }
 
-async function adminLogin(email: string, password: string) {
-    try {
-        const admin = await Admin.findOne({
-            email: email.toLowerCase(),
-        }).select("+password");
-        
-        if(!admin){
-            throw new Error("invalid Email or Password");
-        }
+export async function adminLogin(email: string, password: string): Promise<{ accessToken: string; refreshToken: string }> {
 
-        const isPasswordCorrect = await comparePassword(password, admin.password);
+    const admin = await Admin.findOne({
+        email: email.toLowerCase(),
+    }).select("+password");
 
-        if (!isPasswordCorrect) {
-            throw new Error("invalid Email or Password");
-        }
-
-        const accessToken = generateAccessToken(admin._id.toString())
-        const refreshToken = generateRefreshToken(admin._id.toString())
-
-        admin.refreshToken = refreshToken
-
-        await admin.save();
-
-        return { accessToken, refreshToken };
-
+    if (!admin) {
+        throw new AppError("invalid Email or Password", 401);
     }
-    catch (error) {
-        console.error("Admin Login Error:", error);
-        throw error;
+
+    const isPasswordCorrect = await comparePassword(password, admin.password);
+
+    if (!isPasswordCorrect) {
+        throw new AppError("invalid Email or Password", 401);
     }
+
+    const accessToken = generateAccessToken(admin._id.toString())
+    const refreshToken = generateRefreshToken(admin._id.toString())
+
+    admin.refreshToken = refreshToken
+    await admin.save();
+
+    return { accessToken, refreshToken };
+
 }
+
+export function verifyAccessToken(accessToken: string): AccessTokenPayLoad {
+
+    return jwt.verify(accessToken, env.ACCESS_TOKEN_SECRET) as AccessTokenPayLoad;
+}
+

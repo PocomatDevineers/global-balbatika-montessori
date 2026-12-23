@@ -24,7 +24,7 @@ const AdminSchema: Schema<IAdmin> = new Schema({
     password: {
         type: String,
         required: true,
-        trim: true
+        select: false
     },
     role: {
         type: String,
@@ -33,7 +33,8 @@ const AdminSchema: Schema<IAdmin> = new Schema({
     },
     refreshToken: {
         type: String,
-        default: null
+        default: null,
+        select: false
     }
 })
 
