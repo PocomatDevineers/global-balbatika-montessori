@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "../../config/env"
+import Admin from "../model/admin.model";
 
 const NO_OF_SALT = 10;
 
@@ -18,7 +19,7 @@ export async function comparePassword(typedPassword: string, hashedPassword: str
     return isPasswordCorrect;
 }
 
-export function generateAccessToken(userID: string): string{
+export function generateAccessToken(userID: string): string {
 
     return jwt.sign(
         { userID },
@@ -30,19 +31,40 @@ export function generateAccessToken(userID: string): string{
 export function generateRefreshToken(userID: string): string {
 
     return jwt.sign(
-        {userID},
+        { userID },
         env.REFRESH_TOKEN_SECRET,
-        {expiresIn: env.REFRESH_TOKEN_TTL}
+        { expiresIn: env.REFRESH_TOKEN_TTL }
     );
 }
 
-function adminLogin(email: string, password: string){
-    try{
+async function adminLogin(email: string, password: string) {
+    try {
+        const admin = await Admin.findOne({
+            email: email.toLowerCase(),
+        }).select("+password");
         
-    }
-    catch(error){
-        console.error("Admin Login Error:", error);
+        if(!admin){
+            throw new Error("invalid Email or Password");
+        }
 
+        const isPasswordCorrect = await comparePassword(password, admin.password);
+
+        if (!isPasswordCorrect) {
+            throw new Error("invalid Email or Password");
+        }
+
+        const accessToken = generateAccessToken(admin._id.toString())
+        const refreshToken = generateRefreshToken(admin._id.toString())
+
+        admin.refreshToken = refreshToken
+
+        await admin.save();
+
+        return { accessToken, refreshToken };
+
+    }
+    catch (error) {
+        console.error("Admin Login Error:", error);
         throw error;
-    } 
+    }
 }
