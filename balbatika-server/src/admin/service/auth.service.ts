@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import { env } from "../../config/env"
-import Admin from "../model/admin.model";
-import { AppError } from "../../util/app.errow";
+import { env } from "../../config/env.js";
+import Admin from "../model/admin.model.js";
+import { AppError } from "../../util/app.errow.js";
 
 const NO_OF_SALT = 10;
 

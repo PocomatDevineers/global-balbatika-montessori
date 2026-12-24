@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { adminLogin } from "../service/auth.service";
-import { AppError } from "../../util/app.errow";
+import { adminLogin } from "../service/auth.service.js";
+import { AppError } from "../../util/app.errow.js";
 
 export async function adminLoginController(
     req: Request,

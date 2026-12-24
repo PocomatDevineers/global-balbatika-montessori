@@ -1,10 +1,8 @@
 import mongoose from "mongoose";
-import { connectDB } from "../config/db";
-import Admin from "../admin/model/admin.model";
-
-const ADMIN_NAME = "Ankit Ale"
-const ADMIN_EMAIL = "ankitaleth.r1@gmail.com"
-const ADMIN_PASSWORD = "1234567890"
+import { connectDB } from "../config/db.js";
+import Admin from "../admin/model/admin.model.js";
+import { hashPassword } from "../admin/service/auth.service.js";
+import { env } from "../config/env.js";
 
 async function seedAdmin() {
 
@@ -13,7 +11,7 @@ async function seedAdmin() {
         await connectDB();
 
         const doesAdminExist = await Admin.findOne({
-            email: ADMIN_EMAIL.toLocaleLowerCase()
+            email: env.SEED_ADMIN_EMAIL.toLowerCase()
         });
 
         if (doesAdminExist) {
@@ -21,8 +19,24 @@ async function seedAdmin() {
             return;
         }
 
-        
+        const seedPassword = await hashPassword(env.SEED_ADMIN_PASSWORD);
 
+        await Admin.create({
+            name: env.SEED_ADMIN_NAME,
+            email: env.SEED_ADMIN_EMAIL.toLowerCase(),
+            password: seedPassword
+        })
+        console.log("Admin created");
 
+        return;
+    }
+    catch (error) {
+        console.error("Seeding failed:", error);
+        process.exitCode = 1;
+    }
+    finally {
+        await mongoose.disconnect();
     }
 }
+
+seedAdmin()
