@@ -14,7 +14,7 @@ app.use(
   })
 );
 app.use(express.json());
-app.use("auth/admin/path", authRouter)
+app.use("/api/admin/auth", authRouter)
 app.use(express.urlencoded({ extended: true }));
 
 // Health check
