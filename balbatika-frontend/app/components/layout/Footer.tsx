@@ -1,5 +1,11 @@
+
 import Link from "next/link";
-import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  ArrowUpRight,
+  MapPinned,
+} from "lucide-react";
 import { FaFacebookF, FaInstagram } from "react-icons/fa6";
 
 const quickLinks = [
@@ -10,12 +16,33 @@ const quickLinks = [
   { label: "Contact Us", href: "/contact" },
 ];
 
+const schoolAddress =
+  "Ranipauwa Rd, Pokhara, Gandaki Province 33700, Nepal";
+
+const schoolPhone = "9816615085";
+const schoolPhoneLink = "+9779816615085";
+
+const facebookUrl = "https://www.facebook.com/globalbalbatika/";
+
+const instagramUrl =
+  "https://www.instagram.com/explore/locations/387456475028138/global-bal-batika-menteswori-school-pokhara/";
+
+const googleMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Global+Bal+Batika+Montessori+Pokhara";
+
+const mapEmbedUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3515.6547834828266!2d83.99747889999999!3d28.217799199999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39959435a64db4bf%3A0x3b38d6ccf36036a6!2sGlobal%20Bal%20Batika%20Montessori!5e0!3m2!1sen!2snp!4v1798534722543!5m2!1sen!2snp";
+
 export function Footer() {
   return (
-    <footer className="border-t-3 border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[var(--highlight)]">
-      <div className="container mx-auto grid gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <footer className="border-t-4 border-[var(--primary)]/20 bg-[var(--highlight)]">
+      <div className="container mx-auto grid gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        {/* School information */}
         <div>
-          <Link href="/" className="text-xl font-black text-[var(--foreground)]">
+          <Link
+            href="/"
+            className="inline-block text-xl font-black text-[var(--foreground)]"
+          >
             Global Balbatika
             <span className="mt-1 block text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--primary)]">
               Montessori
@@ -29,38 +56,39 @@ export function Footer() {
 
           <div className="mt-6 flex gap-3">
             <a
-              href="https://www.facebook.com/"
+              href={facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="cartoon-btn rounded-full bg-[var(--background)] p-3 text-[var(--foreground)] transition hover:bg-[var(--primary)] hover:text-white"
+              aria-label="Visit our Facebook page"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--foreground)] shadow-sm transition hover:-translate-y-1 hover:bg-[var(--primary)] hover:text-white"
             >
-              <FaFacebookF size={18} />
+              <FaFacebookF size={17} />
             </a>
 
             <a
-              href="https://www.instagram.com/"
+              href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="cartoon-btn rounded-full bg-[var(--background)] p-3 text-[var(--foreground)] transition hover:bg-[var(--primary)] hover:text-white"
+              aria-label="Visit our Instagram page"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[var(--foreground)] shadow-sm transition hover:-translate-y-1 hover:bg-[var(--primary)] hover:text-white"
             >
               <FaInstagram size={18} />
             </a>
           </div>
         </div>
 
+        {/* Quick links */}
         <div>
           <h3 className="text-base font-black text-[var(--foreground)]">
             Explore
           </h3>
 
-          <ul className="mt-5 space-y-4">
+          <ul className="mt-5 space-y-3">
             {quickLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm font-semibold text-[var(--foreground)]/75 transition hover:text-[var(--primary)]"
+                  className="text-sm font-semibold text-[var(--foreground)]/70 transition hover:pl-1 hover:text-[var(--primary)]"
                 >
                   {link.label}
                 </Link>
@@ -69,12 +97,13 @@ export function Footer() {
           </ul>
         </div>
 
+        {/* Our approach */}
         <div>
           <h3 className="text-base font-black text-[var(--foreground)]">
             Our Approach
           </h3>
 
-          <ul className="mt-5 space-y-4 text-sm font-semibold text-[var(--foreground)]/75">
+          <ul className="mt-5 space-y-3 text-sm font-semibold text-[var(--foreground)]/70">
             <li>Play-Based Learning</li>
             <li>Creative Exploration</li>
             <li>Social Development</li>
@@ -83,44 +112,65 @@ export function Footer() {
           </ul>
         </div>
 
+        {/* Contact and map */}
         <div>
           <h3 className="text-base font-black text-[var(--foreground)]">
-            Get in Touch
+            Find Our School
           </h3>
 
-          <div className="mt-5 space-y-5 text-sm font-semibold text-[var(--foreground)]/75">
-            <p className="flex items-start gap-3">
-              <MapPin size={18} className="shrink-0 text-[var(--primary)]" />
-              <span>[School address], Pokhara, Nepal</span>
-            </p>
+          <div className="mt-5 space-y-4 text-sm font-semibold text-[var(--foreground)]/75">
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 transition hover:text-[var(--primary)]"
+            >
+              <MapPin size={18} className="mt-0.5 shrink-0 text-[var(--primary)]" />
+              <span>{schoolAddress}</span>
+            </a>
 
-            <p className="flex items-center gap-3">
+            <a
+              href={`tel:${schoolPhoneLink}`}
+              className="flex items-center gap-3 transition hover:text-[var(--primary)]"
+            >
               <Phone size={18} className="shrink-0 text-[var(--primary)]" />
-              <a href="tel:+977XXXXXXXXXX">[School phone number]</a>
-            </p>
-
-            <p className="flex items-center gap-3">
-              <Mail size={18} className="shrink-0 text-[var(--primary)]" />
-              <a href="mailto:info@example.com">[School email]</a>
-            </p>
+              <span>{schoolPhone}</span>
+            </a>
           </div>
 
-          <Link
-            href="/contact"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[var(--primary)] hover:text-[var(--accent-dark)]"
+          <div className="mt-5 overflow-hidden rounded-2xl border-2 border-white shadow-sm">
+            <iframe
+              src={mapEmbedUrl}
+              title="Global Balbatika Montessori location"
+              width="100%"
+              height="150"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              style={{ border: 0 }}
+              className="block w-full"
+            />
+          </div>
+
+          <a
+            href={googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-[var(--primary)] transition hover:gap-3"
           >
-            Contact Us <ArrowUpRight size={16} />
-          </Link>
+            <MapPinned size={16} />
+            Get Directions
+            <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
 
-      <div className="border-t-3 border-[color-mix(in_srgb,var(--foreground)_10%,transparent)]">
-        <div className="container mx-auto flex flex-col justify-between gap-3 px-5 py-6 text-xs font-semibold text-[var(--foreground)]/70 sm:flex-row">
+      {/* Copyright */}
+      <div className="border-t border-[var(--foreground)]/10">
+        <div className="container mx-auto flex flex-col justify-between gap-3 px-5 py-6 text-xs font-semibold text-[var(--foreground)]/65 sm:flex-row">
           <p>
             © {new Date().getFullYear()} Global Balbatika Montessori. All
             rights reserved.
           </p>
-
           <p>Made with care for little learners.</p>
         </div>
       </div>

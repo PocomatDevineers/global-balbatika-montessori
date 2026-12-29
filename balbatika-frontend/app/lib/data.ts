@@ -2,9 +2,9 @@ export const siteData = {
   name: "Global Balbatika Montessori",
   description:
     "A joyful Montessori learning environment where children explore, discover, create and grow.",
-  address: "[School address], Pokhara, Nepal",
-  phone: "[School phone number]",
-  email: "[School email]",
+  address: "Ranipauwa Rd, Pokhara, Gandaki Province Nepal",
+  phone: "9816615085",
+  email: "globalbalbatika@gmail.com",
 };
 
 export const learningFeatures = [
