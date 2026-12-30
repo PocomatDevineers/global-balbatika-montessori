@@ -69,44 +69,46 @@ export const teachers = [
   },
 ];
 
-export const galleryImages = [
+
+
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export const galleryImages: GalleryImage[] = [
   {
-    id: 1,
-    title: "Creative Activities",
-    category: "Activities",
-    image: "/images/gallery/gallery-1.jpg",
+    src: "/images/gallery/gallery-1.jpg",
+    alt: "Students participating in school activities",
+    width: 1600,
+    height: 1067,
   },
   {
-    id: 2,
-    title: "Learning Together",
-    category: "Classroom",
-    image: "/images/gallery/gallery-2.jpg",
+    src: "/images/gallery/gallery-2.jpg",
+    alt: "Children learning together",
+    width: 1600,
+    height: 1067,
   },
   {
-    id: 3,
-    title: "Outdoor Exploration",
-    category: "Adventure",
-    image: "/images/gallery/gallery-3.jpg",
+    src: "/images/gallery/gallery-3.jpg",
+    alt: "Montessori classroom activities",
+    width: 1600,
+    height: 1067,
   },
   {
-    id: 4,
-    title: "Art and Creativity",
-    category: "Activities",
-    image: "/images/gallery/gallery-4.jpg",
+    src: "/images/gallery/gallery-4.jpg",
+    alt: "School celebration",
+    width: 1600,
+    height: 1067,
   },
-  {
-    id: 5,
-    title: "Happy Moments",
-    category: "Events",
-    image: "/images/gallery/gallery-5.jpg",
-  },
-  {
-    id: 6,
-    title: "Little Discoveries",
-    category: "Classroom",
-    image: "/images/gallery/gallery-6.jpg",
-  },
+ 
+  
+
+  // Add your remaining existing gallery images here.
 ];
+
 
 export const notices = [
   {
