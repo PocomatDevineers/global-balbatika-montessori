@@ -22,7 +22,8 @@ const schoolAddress =
 const schoolPhone = "9816615085";
 const schoolPhoneLink = "+9779816615085";
 
-const facebookUrl = "https://www.facebook.com/globalbalbatika/";
+const facebookUrl =
+  "https://www.facebook.com/globalbalbatika/";
 
 const instagramUrl =
   "https://www.instagram.com/explore/locations/387456475028138/global-bal-batika-menteswori-school-pokhara/";
@@ -36,8 +37,11 @@ const mapEmbedUrl =
 export function Footer() {
   return (
     <footer className="border-t-4 border-[var(--primary)]/20 bg-[var(--highlight)]">
+
+      {/* Main Footer */}
       <div className="container mx-auto grid gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-        {/* School information */}
+
+        {/* School Information */}
         <div>
           <Link
             href="/"
@@ -50,10 +54,11 @@ export function Footer() {
           </Link>
 
           <p className="mt-5 max-w-xs text-sm font-semibold leading-7 text-[var(--foreground)]/75">
-            A joyful place where little minds explore, learn, create and grow
-            with confidence.
+            A joyful place where little minds explore, learn,
+            create and grow with confidence.
           </p>
 
+          {/* Social Media */}
           <div className="mt-6 flex gap-3">
             <a
               href={facebookUrl}
@@ -77,7 +82,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Quick links */}
+        {/* Quick Links */}
         <div>
           <h3 className="text-base font-black text-[var(--foreground)]">
             Explore
@@ -97,7 +102,7 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Our approach */}
+        {/* Our Approach */}
         <div>
           <h3 className="text-base font-black text-[var(--foreground)]">
             Our Approach
@@ -112,32 +117,42 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Contact and map */}
+        {/* Contact and Map */}
         <div>
           <h3 className="text-base font-black text-[var(--foreground)]">
             Find Our School
           </h3>
 
           <div className="mt-5 space-y-4 text-sm font-semibold text-[var(--foreground)]/75">
+
+            {/* Address */}
             <a
               href={googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-3 transition hover:text-[var(--primary)]"
             >
-              <MapPin size={18} className="mt-0.5 shrink-0 text-[var(--primary)]" />
+              <MapPin
+                size={18}
+                className="mt-0.5 shrink-0 text-[var(--primary)]"
+              />
               <span>{schoolAddress}</span>
             </a>
 
+            {/* Phone */}
             <a
               href={`tel:${schoolPhoneLink}`}
               className="flex items-center gap-3 transition hover:text-[var(--primary)]"
             >
-              <Phone size={18} className="shrink-0 text-[var(--primary)]" />
+              <Phone
+                size={18}
+                className="shrink-0 text-[var(--primary)]"
+              />
               <span>{schoolPhone}</span>
             </a>
           </div>
 
+          {/* Google Map */}
           <div className="mt-5 overflow-hidden rounded-2xl border-2 border-white shadow-sm">
             <iframe
               src={mapEmbedUrl}
@@ -151,6 +166,7 @@ export function Footer() {
             />
           </div>
 
+          {/* Directions */}
           <a
             href={googleMapsUrl}
             target="_blank"
@@ -167,11 +183,15 @@ export function Footer() {
       {/* Copyright */}
       <div className="border-t border-[var(--foreground)]/10">
         <div className="container mx-auto flex flex-col justify-between gap-3 px-5 py-6 text-xs font-semibold text-[var(--foreground)]/65 sm:flex-row">
+
           <p>
-            © {new Date().getFullYear()} Global Balbatika Montessori. All
-            rights reserved.
+            © 2026 Global Balbatika Montessori. All rights reserved.
           </p>
-          <p>Made with care for little learners.</p>
+
+          <p>
+            Made with care for little learners. ❤️
+          </p>
+
         </div>
       </div>
     </footer>
