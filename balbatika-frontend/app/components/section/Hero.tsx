@@ -7,98 +7,74 @@ import { Paragraph } from "../ui/Paragraph";
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b-3 border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[var(--surface)]">
-      <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[var(--highlight)] opacity-40 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-[var(--secondary)] opacity-30 blur-3xl" />
+      {/* Soft color wash blobs */}
+      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[var(--highlight)] opacity-50 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[var(--secondary)] opacity-30 blur-3xl" />
 
-      <div className="container relative mx-auto grid items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-2">
-        <div>
-          <span className="cartoon-border mb-6 inline-flex items-center gap-2 rounded-full bg-[var(--background)] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[var(--accent-dark)]">
-            <Sparkles size={15} />
-            Little Minds, Big Discoveries
-          </span>
-
-          <Heading
-            level={1}
-            className="max-w-2xl text-5xl leading-[1.08] sm:text-6xl lg:text-7xl"
-          >
-            Where Little
-            <span className="block text-[var(--primary)]">Dreams Grow</span>
-            Into Big Adventures.
-          </Heading>
-
-          <Paragraph className="mt-6 max-w-xl text-lg font-semibold leading-8">
-            Every day is an opportunity to explore, imagine, make friends and
-            discover something wonderful. Welcome to a place where learning
-            feels like an adventure.
-          </Paragraph>
-
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link
-              href="/contact"
-              className="cartoon-btn inline-flex items-center gap-3 rounded-full bg-[var(--primary)] px-7 py-4 text-sm font-extrabold text-white"
-            >
-              Explore Admission
-              <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              href="/our-story"
-              className="cartoon-btn inline-flex items-center gap-2 rounded-full bg-[var(--highlight)] px-7 py-4 text-sm font-extrabold text-[var(--foreground)]"
-            >
-              <PlayCircle size={19} />
-              Discover Our Story
-            </Link>
-          </div>
-
-          <div className="mt-12 flex items-center gap-4">
-            <div className="flex -space-x-3">
-              <span className="cartoon-border flex h-12 w-12 items-center justify-center rounded-full bg-[var(--secondary)] text-lg">
-                🌱
-              </span>
-              <span className="cartoon-border flex h-12 w-12 items-center justify-center rounded-full bg-[var(--highlight)] text-lg">
-                🎨
-              </span>
-              <span className="cartoon-border flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-lg">
-                ⭐
-              </span>
-            </div>
-
-            <p className="text-sm font-semibold text-[var(--text-secondary)]">
-              <strong className="block text-[var(--foreground)]">
-                Learn. Play. Discover.
-              </strong>
-              A wonderful journey begins here.
-            </p>
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-xl">
-          <div className="cartoon-border relative aspect-[4/4.2] overflow-hidden rounded-[2.5rem] bg-[var(--surface-green)]">
+      <div className="container relative mx-auto px-5 py-16 md:py-24">
+        {/* Stage wrapper */}
+        <div className="relative">
+          {/* Big hero photo — bleeds toward the right, rounded on left side only */}
+          <div className="relative ml-auto aspect-[5/4] w-full max-w-3xl overflow-hidden rounded-[2.5rem_2.5rem_2.5rem_7rem] border-3 border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-[var(--surface-green)] shadow-[0_18px_40px_-14px_color-mix(in_srgb,var(--primary)_30%,transparent)] lg:aspect-[16/11] lg:w-[70%]">
             <Image
               src="/images/hero.jpg"
               alt="Children enjoying a Montessori learning environment"
               fill
               priority
-              sizes="(max-width: 1024px) 90vw, 45vw"
+              sizes="(max-width: 1024px) 90vw, 65vw"
               className="object-cover"
             />
           </div>
 
-          <div className="cartoon-border animate-floaty absolute -left-5 top-12 rounded-2xl bg-[var(--background)] p-4 sm:-left-10">
-            <span className="text-2xl">🎨</span>
-            <p className="mt-1 text-xs font-extrabold text-[var(--foreground)]">
-              Creative Learning
-            </p>
+          {/* Circular portrait bubble — overlaps bottom-left of big photo */}
+          <div className="absolute -bottom-8 left-0 hidden h-36 w-36 overflow-hidden rounded-full border-4 border-[var(--background)] shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--primary)_35%,transparent)] sm:block lg:left-4 lg:h-44 lg:w-44">
+            <Image
+              src="/images/gallery/gallery-2.jpg"
+              alt="Child enjoying creative play"
+              fill
+              sizes="180px"
+              className="object-cover"
+            />
           </div>
 
-          <div
-            className="cartoon-border animate-floaty absolute -bottom-5 right-4 rounded-2xl bg-[var(--highlight)] p-4 sm:right-8"
-            style={{ animationDelay: "1s" }}
-          >
-            <span className="text-2xl">🌈</span>
-            <p className="mt-1 text-xs font-extrabold text-[var(--foreground)]">
-              Endless Adventures
-            </p>
+          {/* Text block — anchored bottom-left, sits on a soft white panel */}
+          <div className="relative z-10 mt-10 max-w-xl rounded-[2rem] border-3 border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[var(--background)] p-7 shadow-[0_14px_32px_-12px_color-mix(in_srgb,var(--primary)_28%,transparent)] sm:ml-10 lg:absolute lg:bottom-8 lg:left-0 lg:mt-0 lg:ml-0 lg:bg-[var(--background)]/95 lg:backdrop-blur-sm">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--highlight)] px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[var(--foreground)]">
+              <Sparkles size={13} />
+              Little Minds, Big Discoveries
+            </span>
+
+            <Heading
+              level={1}
+              className="text-4xl leading-[1.05] sm:text-5xl"
+            >
+              Where Little{" "}
+              <span className="text-[var(--primary)]">Dreams</span> Grow
+              Into Big Adventures.
+            </Heading>
+
+            <Paragraph className="mt-4 text-sm font-semibold leading-7">
+              Every day is an opportunity to explore, imagine, make friends
+              and discover something wonderful.
+            </Paragraph>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="cartoon-btn inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-extrabold text-white"
+              >
+                Explore Admission
+                <ArrowRight size={17} />
+              </Link>
+
+              <Link
+                href="/our-story"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-extrabold text-[var(--foreground)] transition-colors hover:text-[var(--accent-dark)]"
+              >
+                <PlayCircle size={19} className="text-[var(--accent-dark)]" />
+                Our Story
+              </Link>
+            </div>
           </div>
         </div>
       </div>
