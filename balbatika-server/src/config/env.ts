@@ -1,6 +1,6 @@
 import 'dotenv/config';
+import { SignOptions } from 'jsonwebtoken';
 
-type JwtTTL = string | number;
 
 function required(name: string): string {
   const value = process.env[name];
